@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 296" width="960" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">VRChat 双语发送预览示意</title>
+  <desc id="desc">虚构示例：我们在桥上见吧！和 Let's meet on the bridge! 可一起发送至本机 9000 端口。</desc>
+  <rect width="960" height="296" rx="20" fill="#16191F"/>
+  <g font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#F1F3F7">
+    <text x="34" y="43" font-size="20" font-weight="600">VRChat 翻译</text>
+    <text x="924" y="42" font-size="16" fill="#B6C0D1" text-anchor="end">中文（简体） → 英语　·　发送预览示意</text>
+    <rect x="32" y="67" width="896" height="198" rx="13" stroke="#444C5B" fill="#20242D"/>
+    <text x="59" y="114" font-size="24">我们在桥上见吧！</text>
+    <text x="59" y="155" font-size="26" font-weight="500">Let's meet on the bridge!</text>
+    <text x="59" y="229" font-size="17" fill="#B6C0D1">34/144 · 9000 端口</text>
+    <rect x="626" y="195" width="81" height="51" rx="10" fill="none" stroke="#596272"/>
+    <rect x="719" y="195" width="185" height="51" rx="10" fill="#A9B7FF"/>
+    <g font-size="18" text-anchor="middle"><text x="666" y="227">取消</text><text x="811" y="227" fill="#171D39" font-weight="600">确认发送到 VRChat</text></g>
+  </g>
+</svg>

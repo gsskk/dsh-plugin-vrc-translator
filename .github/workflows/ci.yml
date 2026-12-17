@@ -1,0 +1,40 @@
+name: Test and verify package
+
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check runtime files, metadata and documentation
+        run: node scripts/check.mjs
+      - name: Run Node tests
+        run: node --test "test/*.test.js"
+      - name: Install image test dependencies only
+        run: >-
+          python -m pip install --only-binary=:all:
+          numpy==2.2.6 opencv-python-headless==4.11.0.86 Pillow==13.0.0
+      - name: Run synthetic OCR tests
+        run: python -B -m unittest discover -s test/python -p "test_*.py" -q
+      - name: Install packaging tool
+        run: npm install --global pnpm@11.28.5
+      - name: Build tarball
+        run: pnpm pack --pack-destination dist
+      - name: Verify archive and compute SHA-256
+        run: python -B scripts/verify-pack.py

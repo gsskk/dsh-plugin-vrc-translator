@@ -1,0 +1,50 @@
+# Local OCR dependencies and manual captures
+.preview/
+capture-deps/
+ocr-deps/
+captures/
+snapshots/
+*.whl
+*.onnx
+
+# Package output and caches
+dist/
+*.tgz
+node_modules/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+coverage/
+
+# Local investigations, backups and permission recovery
+.reference/
+.rollback-backup/
+.permission-recovery/
+tmp/
+*.log
+
+# Credentials, machine-specific configuration and translation history
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.pfx
+*.p12
+.dsh/
+ocr-runtime/
+settings.json
+ocr-settings.json
+sessions.json
+sessions.json.timings.json
+*.tmp
+
+# Editor and OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

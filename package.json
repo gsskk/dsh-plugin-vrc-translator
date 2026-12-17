@@ -1,0 +1,61 @@
+{
+  "name": "dsh-vrc-translator",
+  "version": "0.6.11",
+  "description": "DSH 内的 VRChat 文字翻译与 OSC 发送，可选 Windows 本地 OCR 接收",
+  "private": true,
+  "author": "gsskk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gsskk/dsh-plugin-vrc-translator.git"
+  },
+  "homepage": "https://github.com/gsskk/dsh-plugin-vrc-translator#readme",
+  "bugs": { "url": "https://github.com/gsskk/dsh-plugin-vrc-translator/issues" },
+  "keywords": ["dsh-plugin", "vrchat", "translation", "osc", "ocr"],
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.1 <0.3.0-0 || ^0.3.0-rc.2"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "python/ocr/*.py",
+    "docs/*.md",
+    "docs/example.svg",
+    "icon.svg",
+    "locale/en.json",
+    "locale/zh.json",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.js",
+    "test:python": "python -B -m unittest discover -s test/python -p \"test_*.py\" -q",
+    "prepack": "node scripts/check.mjs"
+  }
+}

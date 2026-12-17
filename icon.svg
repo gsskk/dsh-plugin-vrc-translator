@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="vrc-source" x1="7" y1="6" x2="19" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69ACF4"/><stop offset="1" stop-color="#415AD5"/>
+    </linearGradient>
+    <linearGradient id="vrc-reply" x1="22" y1="14" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41CDBA"/><stop offset="1" stop-color="#128996"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#vrc-source)" d="M6 11a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-5l-4.5 3.5V20A3.5 3.5 0 0 1 6 16.5Z"/>
+  <path stroke="white" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="M13.75 9.6v1.7m-4 0h8m-1.8.3c-.6 2.8-2.7 4.7-5.5 5.9m1.1-4.2c.9 1.8 2.7 3.2 5.1 4.2"/>
+  <path fill="url(#vrc-reply)" d="M16 18.5a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4V23a4 4 0 0 1-2.8 3.8V30L23 27h-3a4 4 0 0 1-4-4Z"/>
+  <path stroke="white" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" d="m19.8 24 3.1-6.8 3.2 6.8m-5.2-2.3H25"/>
+</svg>

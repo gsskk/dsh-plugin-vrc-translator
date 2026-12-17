@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "VRChat translator",
+    "description": "Open VRChat 翻译 in the sidebar and select 新建翻译会话. The panel is in Chinese. Review bilingual text before sending it via local OSC, or disable preview to send immediately after translation. Your configured DSH model receives the text and relevant context; charges may apply. History is stored locally in plain text. Optional Windows OCR is off by default; setup may download dependencies. Images stay on your machine. Disabling the plugin stops capture but keeps history."
+  }
+}
