@@ -111,4 +111,12 @@ python -B scripts/verify-pack.py
 
 发布前同步清单和前端版本、更新 [更新记录](../CHANGELOG.md) 和安装命令示例，检查 `git diff --cached --check` 与 `git status --ignored`。确认测试通过后，为相同提交创建 `v版本号` 标签，在 GitHub Releases 中上传对应 `.tgz` 和 `.tgz.sha256`。CI 只做检查，不推送标签或发布包。不要上传工作目录压缩包、游戏截图、会话数据或权限恢复资料。
 
+### 维护插件市场索引
+
+`main` 根目录的 `index.json` 是独立发布的 DSH 格式 1 索引，不进入插件安装包。由于项目保留 `private: true` 防止误发 npm，DSH 的参考生成器会跳过本包；本项目直接维护 Git 来源条目。
+
+1. 先推送通过测试的版本提交与标签。用 `git rev-list -n 1 v0.6.11`（替换为新标签）取 40 位提交号，不要使用附注标签对象的哈希或 `main`。
+2. 另作一次索引提交：在 `versions` 中添加新版本，保留旧版本，填写实际发布时间（Unix 秒）、对应版本 `engines.dsh` 和 `source.commit`。同步更新 README 的直装地址和索引图标引用。
+3. 用 `node --test test/package.test.js` 检查名称、版本来源和兼容范围。发布前用 DSH 的 `parseMarketIndex` 校验 Git 与 Raw 两种来源，核对 `marketInstallTarget` 指向发布提交。推送后在「发现」刷新，不要为更新索引移动发布标签。
+
 本地链接修改代码后需完全重启 DSH 才能替换已缓存的 Host 模块。修改清单、入口或资源路径时，同时复核前端和后台；不要把单独刷新页面当作宿主已加载新代码的证据。

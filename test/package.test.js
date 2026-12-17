@@ -27,6 +27,32 @@ test('package closure includes both entries, all OCR helpers and documentation b
   assert(!manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-conversation'));
 });
 
+test('market entries pin Git commits and agree with the published package', async () => {
+  const { files, manifest } = await checkProject(root);
+  assert(!files.includes('index.json'));
+  const index = JSON.parse(await readFile(join(root, 'index.json'), 'utf8'));
+  assert.equal(index.format, 1);
+  const plugin = index.plugins.find(item => item.name === manifest.name);
+  assert.equal(plugin.author, manifest.author);
+  assert.equal(plugin.homepage, manifest.homepage);
+  const url = plugin.repository.url;
+  assert.equal(`git+${url}.git`, manifest.repository.url);
+  assert(plugin.versions.length > 0);
+  const seen = new Set();
+  for (const entry of plugin.versions) {
+    assert(!seen.has(entry.version));
+    seen.add(entry.version);
+    assert.equal(entry.source.type, 'git');
+    assert.equal(entry.source.url, url);
+    assert.match(entry.source.commit, /^[a-f0-9]{40}$/u);
+    assert(Number.isSafeInteger(entry.publishTimestamp) && entry.publishTimestamp > 0 && entry.publishTimestamp < 1e11);
+    // A new version is tagged before its separate index commit.
+    if (entry.version === manifest.version) assert.equal(entry.engines.dsh, manifest.engines.dsh);
+  }
+  const readme = await readFile(join(root, 'README.md'), 'utf8');
+  assert(readme.includes(`git+${url}.git#${plugin.versions[0].source.commit}`));
+});
+
 test('package checks detect a missing production OCR helper in a standalone copy', async t => {
   const directory = await fixture(t);
   await rm(join(directory, 'python/ocr/bridge.py'));

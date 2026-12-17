@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "title": { "zh": "gsskk · VRChat 翻译", "en": "gsskk · VRChat translator" },
+  "description": {
+    "zh": "由 gsskk 维护的 DSH 社区插件索引，安装来源固定到 GitHub 发布提交。",
+    "en": "Community DSH plugin index maintained by gsskk. Installations are pinned to GitHub commits."
+  },
+  "metadata": {
+    "categories": {
+      "translation": { "title": { "zh": "翻译", "en": "Translation" } }
+    },
+    "labels": {
+      "vrchat": { "title": "VRChat" },
+      "osc": { "title": "OSC" },
+      "ocr": { "title": { "zh": "本地 OCR", "en": "Local OCR" } }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-vrc-translator",
+      "title": { "zh": "VRChat 翻译", "en": "VRChat translator" },
+      "description": {
+        "zh": "在 DSH 侧栏翻译聊天文字，默认预览双语内容后通过本机 OSC 发到 VRChat。可选 Windows 本地 OCR。模型调用可能计费，历史以明文保存在本机。",
+        "en": "Translate chat in the DSH sidebar and preview bilingual text before sending via local OSC to VRChat. Optional Windows OCR. The panel is in Chinese. Model calls may incur charges; local history is plain text."
+      },
+      "author": "gsskk",
+      "homepage": "https://github.com/gsskk/dsh-plugin-vrc-translator#readme",
+      "repository": { "url": "https://github.com/gsskk/dsh-plugin-vrc-translator" },
+      "icon": "https://raw.githubusercontent.com/gsskk/dsh-plugin-vrc-translator/081987bd9f7d1114817c85cbf3981fc1c73c2e0f/icon.svg",
+      "keywords": ["VRChat", "VRC", "翻译", "translation", "OSC", "OCR"],
+      "metadata": { "category": "translation", "labels": ["vrchat", "osc", "ocr"] },
+      "versions": [
+        {
+          "version": "0.6.11",
+          "publishTimestamp": 1797503840,
+          "engines": { "dsh": ">=0.2.1-rc.1 <0.3.0-0 || ^0.3.0-rc.2" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/gsskk/dsh-plugin-vrc-translator",
+            "commit": "081987bd9f7d1114817c85cbf3981fc1c73c2e0f"
+          }
+        }
+      ]
+    }
+  ]
+}
