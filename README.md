@@ -2,7 +2,7 @@
 
 在 DSH 侧栏中管理独立翻译会话，使用已配置的模型翻译文字，通过 OSC 发到 VRChat。默认检查双语预览后确认发送，也可关闭预览，翻译完成后直接发送。可选 Windows 本地 OCR 用于接收画面文字，默认关闭。
 
-[插件市场安装](#插件市场安装) · [更新记录](CHANGELOG.md) · [OCR 使用说明](docs/ocr.md) · [问题反馈](https://github.com/gsskk/dsh-plugin-vrc-translator/issues)
+[下载安装包](https://github.com/gsskk/dsh-plugin-vrc-translator/releases/latest) · [Git 直接安装](#git-直接安装) · [更新记录](CHANGELOG.md) · [OCR 使用说明](docs/ocr.md) · [问题反馈](https://github.com/gsskk/dsh-plugin-vrc-translator/issues)
 
 ![双语预览示意：原文和译文一起发送，也可以取消](docs/example.svg)
 
@@ -12,32 +12,23 @@
 
 使用带 Web 界面的 DSH，兼容范围见 [插件清单](package.json) 的 `engines.dsh`。普通文字翻译无需安装 Python；可选 OCR 需要 Windows 图形桌面。以下安装方式任选一种。
 
-### 插件市场安装
+### 安装包安装（推荐）
 
-1. 在 DSH **插件 → 实验性插件** 中打开 **自定义插件索引**，进入 **发现 → 添加索引源**。如果没有该功能，可用下面的 Git 方式直接安装。
-2. 粘贴以下仓库地址，**索引文件路径**和 **Git 引用**均留空，默认读取主分支根目录的 `index.json`：
-
-   ```text
-   https://github.com/gsskk/dsh-plugin-vrc-translator
-   ```
-
-3. 选择 **gsskk · VRChat 翻译**，搜索 **VRChat 翻译**。核对作者 `gsskk`、来源仓库及版本，确认信任后点击 **安装**。后续在 **发现** 中刷新索引，兼容的新版本可用时按提示更新。
-
-也可直接添加 [JSON 索引地址](https://raw.githubusercontent.com/gsskk/dsh-plugin-vrc-translator/main/index.json)。这是第三方索引，不是 DSH 官方目录。索引和安装包是两种不同的文件，请勿把索引地址填入「安装第三方插件」。
+1. 从 [GitHub Releases](https://github.com/gsskk/dsh-plugin-vrc-translator/releases/latest) 的 **Assets** 下载 `dsh-vrc-translator-版本号.tgz`，无需解压。不要选择 GitHub 自动生成的 Source code 压缩包。
+2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.11.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
+3. 在 DSH **插件 → 添加插件 → 安装第三方插件** 中填写安装包的绝对路径，安装并启用。
 
 ### Git 直接安装
 
-在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，直接安装 0.6.11，无需添加索引：
+在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，直接安装 0.6.11：
 
 ```text
 git+https://github.com/gsskk/dsh-plugin-vrc-translator.git#081987bd9f7d1114817c85cbf3981fc1c73c2e0f
 ```
 
-### 本地安装
+### 本地源码安装
 
-1. 若 [GitHub Releases](https://github.com/gsskk/dsh-plugin-vrc-translator/releases) 的 **Assets** 已提供 `dsh-vrc-translator-版本号.tgz`，下载后不必解压。若只有源码，请解压后按第 3 步选择目录，不要直接安装 GitHub 自动生成的 Source code 压缩包。
-2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.11.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
-3. 在 DSH **插件 → 添加插件 → 安装第三方插件** 中填入下载文件的绝对路径，安装并启用。也可以解压源码并填写包含 `package.json` 的项目根目录；目录链接安装后不要移动或删除该目录。
+克隆仓库或解压源码，在 **安装第三方插件** 中填写包含 `package.json` 的项目根目录绝对路径。目录链接安装后不要移动或删除该目录。
 
 ## 使用
 
