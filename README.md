@@ -15,15 +15,15 @@
 ### 安装包安装（推荐）
 
 1. 从 [GitHub Releases](https://github.com/gsskk/dsh-plugin-vrc-translator/releases/latest) 的 **Assets** 下载 `dsh-vrc-translator-版本号.tgz`，无需解压。不要选择 GitHub 自动生成的 Source code 压缩包。
-2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.11.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
+2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.12.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
 3. 在 DSH **插件 → 添加插件 → 安装第三方插件** 中填写安装包的绝对路径，安装并启用。
 
 ### Git 直接安装
 
-在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，直接安装 0.6.11：
+在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，直接安装 0.6.12：
 
 ```text
-git+https://github.com/gsskk/dsh-plugin-vrc-translator.git#081987bd9f7d1114817c85cbf3981fc1c73c2e0f
+git+https://github.com/gsskk/dsh-plugin-vrc-translator.git#v0.6.12
 ```
 
 ### 本地源码安装
@@ -86,4 +86,4 @@ OSC 只发到 `127.0.0.1` 的 `/chatbox/input`，立即显示、不播放通知�
 
 ## 许可
 
-项目代码采用 [MIT](<LICENSE>)。OCR 依赖和模型保留各自上游许可，详见 [第三方依赖说明](<docs/ocr.md#依赖与许可>)。
+自 0.6.12 起，项目采用 [MIT + NO CLAUDE（MITNC-1.0）](<LICENSE>)。该许可不向 Anthropic 及第 2 条定义的其他排除方授权，并非一般性的非商业许可。再分发时须保留版权、许可声明及第 2 条限制。此前按 MIT 分发的版本仍适用其原有许可。OCR 依赖和模型保留各自上游许可，详见 [第三方依赖说明](<docs/ocr.md#依赖与许可>)。

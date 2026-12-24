@@ -1,6 +1,6 @@
 {
   "name": "dsh-vrc-translator",
-  "version": "0.6.11",
+  "version": "0.6.12",
   "description": "DSH 内的 VRChat 文字翻译与 OSC 发送，可选 Windows 本地 OCR 接收",
   "private": true,
   "author": "gsskk",
@@ -12,7 +12,7 @@
   "bugs": { "url": "https://github.com/gsskk/dsh-plugin-vrc-translator/issues" },
   "keywords": ["dsh-plugin", "vrchat", "translation", "osc", "ocr"],
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22",
     "dsh": ">=0.2.1-rc.1 <0.3.0-0 || ^0.3.0-rc.2"

@@ -78,7 +78,13 @@ python -B -m unittest discover -s test/python -p "test_*.py" -q
 
 测试引导只添加项目的 Python 模块路径，无需全局 `PYTHONPATH`。Node 测试用模拟模型、假 OCR 子进程和临时回环 UDP 端口，不调用真实模型、不发往 VRChat 的 `9000` 端口；Python 测试用合成图像和假窗口／采集器，不进行真实采集。单元测试通过不代表游戏场景的识别准确率。
 
-真实 Cordis／Connection 契约测试位于完整源码的测试目录，不随安装包分发。运行时设置 `DSH_CONTRACT_MODULE_ROOT` 指向可信 DSH 的 `node_modules` 目录（ASAR 安装需先提取所需模块至临时目录），再执行 `node --test test/rpc-cordis.test.js`。未设置时明确跳过，不以模拟服务冒充真实集成通过。夹具将 Connection 与 WebServer 放在两个独立插件提供者中，复现定义作用域的依赖检查，并验证实际入口、不同启动顺序、认证／来源／owner 检查及卸载清理；将服务直接放在根作用域会掩盖本次故障。
+真实 Cordis／Connection 契约测试不随安装包分发。设置 `DSH_CONTRACT_MODULE_ROOT` 指向可信 DSH 的 `node_modules` 目录，再执行 `node --test test/rpc-cordis.test.js`；未设置时跳过这组测试。Desktop 的 ASAR 安装可用随附的 Electron 直接读取模块，无需解包。在提供 DSH 环境变量的 Bash 中执行：
+
+```bash
+DSH_CONTRACT_MODULE_ROOT="$DSH_INSTALL_DIR/../.." ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" test/rpc-cordis.test.js
+```
+
+夹具将 Connection 与 WebServer 作为独立插件提供。若宿主导出 `ConnectionAuthentication`，则使用真实认证注册表并注册测试身份提供者；旧版走构造参数路径。测试验证不同启动顺序、未认证请求、来源与 owner 权限、流式取消及卸载清理，不依赖旧版 RPC 报错。
 
 结构检查覆盖入口、运行时导入／资源闭包、Python helper、前后端版本一致、文档本地链接和发布白名单。新增运行时文件时同步检查实际打包结果，不能只保证工作目录可运行。
 

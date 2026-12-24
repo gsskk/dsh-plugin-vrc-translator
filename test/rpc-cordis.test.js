@@ -23,7 +23,7 @@ async function installedModules() {
 }
 
 async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
-  const { Context, Service, HostConnectionService } = await installedModules();
+  const { Context, Service, HostConnectionService, ConnectionAuthentication } = await installedModules();
   const root = new Context();
   const home = await mkdtemp(join(tmpdir(), 'vrc-cordis-contract-'));
   const oldHome = process.env.DSH_HOME;
@@ -37,7 +37,7 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
     }
   });
   let authenticated = true, web, connection, shared;
-  const auth = { isAuthenticated: () => authenticated, authenticateApi: () => undefined };
+  const authDeps = ConnectionAuthentication ? ['connection.authentication'] : [];
   class WebServer extends Service {
     routes = new Map();
     constructor(ctx) { super(ctx, 'webServer'); this.protocol = 'http:'; this.host = '127.0.0.1'; }
@@ -48,7 +48,18 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
     }
   }
   async function provideConnection() {
-    const provider = root.plugin({ name: 'contract-connection-provider', inject: [], apply(ctx) { new HostConnectionService(ctx, [], auth); } });
+    if (ConnectionAuthentication) {
+      await root.plugin({ name: 'contract-auth-registry', inject: [], apply(ctx) { new ConnectionAuthentication(ctx); } });
+    }
+    const provider = root.plugin({ name: 'contract-connection-provider', inject: authDeps, apply(ctx) {
+      if (ConnectionAuthentication) {
+        const host = new HostConnectionService(ctx, []);
+        const peer = host.createPeer({ principal: { kind: 'owner' } });
+        ctx['connection.authentication'].register({ authenticate: () => authenticated ? peer : undefined });
+      } else {
+        new HostConnectionService(ctx, [], { isAuthenticated: () => authenticated, authenticateApi: () => undefined });
+      }
+    } });
     await provider;
     return provider;
   }
@@ -65,7 +76,7 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
     await provider;
   }
   async function apiCarrier() {
-    const carrier = root.plugin({ name: 'contract-api-carrier', inject: ['connection', 'webServer'], apply(ctx) {
+    const carrier = root.plugin({ name: 'contract-api-carrier', inject: ['connection', 'webServer', ...authDeps], apply(ctx) {
       connection = ctx.connection;
       shared = ctx.connection.createSharedFetchHandler('/api');
     } });
@@ -97,17 +108,14 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
   };
 }
 
-test('installed Cordis reproduces custom rpc.handle provider-side webServer inject failure', contract, async t => {
+test('installed Connection denies unauthenticated access before exposing an owner peer', contract, async t => {
   const f = await fixture(t);
-  await f.provideWeb(); await f.provideConnection();
-  let inner;
-  const plugin = f.root.plugin({ name: 'contract-old-rpc-entry', inject: [], apply(ctx) {
-    inner = ctx.inject(['connection', 'webServer'], scope => scope.connection.rpc.handle('/dsh-vrc-translate', async () => ({ ok: true, value: {} })));
-  } });
-  await plugin;
-  assert.equal(plugin.state, 2, 'Outer active state does not prove inner activation');
-  await assert.rejects(inner.await(), /cannot get property "webServer" without inject/u);
-  assert.equal(inner.state, 3);
+  f.setAuthenticated(false);
+  await f.provideWeb(); await f.provideConnection(); await f.apiCarrier();
+  assert.deepEqual(f.admit(), { rejection: 401 });
+  assert.equal(f.admit({ origin: 'https://untrusted.invalid' }).rejection, 403);
+  f.setAuthenticated(true);
+  assert.equal(f.admit().peer.principal.kind, 'owner');
   assert.equal(f.web.routes.size, 0);
 });
 
