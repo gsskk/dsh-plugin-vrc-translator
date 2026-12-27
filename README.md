@@ -12,18 +12,20 @@
 
 使用带 Web 界面的 DSH，兼容范围见 [插件清单](package.json) 的 `engines.dsh`。普通文字翻译无需安装 Python；可选 OCR 需要 Windows 图形桌面。以下安装方式任选一种。
 
+DSH 0.4 系列（含 0.4.0-alpha.1 和 0.4.0-rc.1）请使用本插件 0.6.13 或更新的兼容版本。插件使用独立翻译会话的模型，不会自动改用 DSH 内置翻译的辅助模型。升级后如原模型不再可用，请在翻译会话中重新选择。
+
 ### 安装包安装（推荐）
 
 1. 从 [GitHub Releases](https://github.com/gsskk/dsh-plugin-vrc-translator/releases/latest) 的 **Assets** 下载 `dsh-vrc-translator-版本号.tgz`，无需解压。不要选择 GitHub 自动生成的 Source code 压缩包。
-2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.12.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
+2. 可用 PowerShell 的 `Get-FileHash .\dsh-vrc-translator-0.6.13.tgz -Algorithm SHA256` 核对同版本 `.sha256` 文件，其他版本请替换文件名。校验不一致时不要安装。
 3. 在 DSH **插件 → 添加插件 → 安装第三方插件** 中填写安装包的绝对路径，安装并启用。
 
 ### Git 直接安装
 
-在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，直接安装 0.6.12：
+在 **插件 → 添加插件 → 安装第三方插件** 中粘贴以下地址，安装对应的已发布版本（以下示例为 0.6.13）：
 
 ```text
-git+https://github.com/gsskk/dsh-plugin-vrc-translator.git#v0.6.12
+git+https://github.com/gsskk/dsh-plugin-vrc-translator.git#v0.6.13
 ```
 
 ### 本地源码安装

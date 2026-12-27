@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -22,8 +23,34 @@ async function installedModules() {
   return modules;
 }
 
+test('client resolves the installed Cordis remote namespaces and prefers the models catalog', contract, async t => {
+  const { Context, Service, normalizeServiceName } = await installedModules();
+  const root = new Context();
+  t.after(() => root.fiber.dispose());
+  let client, panel;
+  const document = { createElement: () => ({ dataset: {}, remove() {} }), head: { appendChild() {} } };
+  runInNewContext(await readFile(new URL('../lib/client.js', import.meta.url), 'utf8'), {
+    document, window: { __ModuleLoader__: { load(def) { client = def.factory(() => ({})); } } },
+  });
+  const separator = normalizeServiceName ? ':' : '.';
+  await root.plugin({ name: 'contract-client-services', inject: [], apply(ctx) {
+    new Service(ctx, 'remote');
+    ctx.provide(`remote${separator}session`, { modelCatalog: () => assert.fail('unexpected legacy fallback') });
+    ctx.provide(`remote${separator}models`, { catalog: () => 'models catalog' });
+    ctx.provide('connection', {});
+    ctx.provide('layout', {});
+    ctx.provide('slots', {
+      inject: (_, register) => register(),
+      register(options) { if (options.name === 'main') panel = options; },
+    });
+  } });
+  await root.plugin({ name: 'contract-client', ...client });
+  assert.ok(panel, 'remote session dependency must allow the panel to mount');
+  assert.equal(await panel.inject().getCatalog(), 'models catalog');
+});
+
 async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
-  const { Context, Service, HostConnectionService, ConnectionAuthentication } = await installedModules();
+  const { Context, Service, HostConnectionService, ConnectionAuthentication, normalizeServiceName } = await installedModules();
   const root = new Context();
   const home = await mkdtemp(join(tmpdir(), 'vrc-cordis-contract-'));
   const oldHome = process.env.DSH_HOME;
@@ -37,7 +64,8 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
     }
   });
   let authenticated = true, web, connection, shared;
-  const authDeps = ConnectionAuthentication ? ['connection.authentication'] : [];
+  const authKey = normalizeServiceName ? 'connection:authentication' : 'connection.authentication';
+  const authDeps = ConnectionAuthentication ? [authKey] : [];
   class WebServer extends Service {
     routes = new Map();
     constructor(ctx) { super(ctx, 'webServer'); this.protocol = 'http:'; this.host = '127.0.0.1'; }
@@ -55,7 +83,7 @@ async function fixture(t, { llm = {}, defaultModel = {} } = {}) {
       if (ConnectionAuthentication) {
         const host = new HostConnectionService(ctx, []);
         const peer = host.createPeer({ principal: { kind: 'owner' } });
-        ctx['connection.authentication'].register({ authenticate: () => authenticated ? peer : undefined });
+        ctx[authKey].register({ authenticate: () => authenticated ? peer : undefined });
       } else {
         new HostConnectionService(ctx, [], { isAuthenticated: () => authenticated, authenticateApi: () => undefined });
       }
